@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5.15.0
+    container_name: med_graph
+    ports:
+      - "7474:7474" #Browser UI
+      - "7687:7687" #Bolt Protocol
+    environment:
+      NEO4J_AUTH: neo4j/password123
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]' 
+    volumes:
+      - ./data/neo4j:/data
+
+  redis:
+    image: redis/redis-stack:latest
+    container_name: med_redis
+    ports:
+      - "6379:6379" #Redis Port
+      - "8001:8001" #UI
+    volumes:
+      - ./data/redis:/data

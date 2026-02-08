@@ -1,0 +1,19 @@
+# Ignore the Virtual Environment
+med_venv/
+venv/
+env/
+
+# Ignore the Database Data
+data/
+*.db
+*.sqlite3
+
+# Ignore Environment Variables (Security)
+.env
+
+# Ignore Python Cache
+__pycache__/
+*.pyc
+
+# Ignore OS files
+.DS_Store
