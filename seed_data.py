@@ -1,7 +1,11 @@
+import os
 from neo4j import GraphDatabase
+from dotenv import load_dotenv
 
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "password123")
+load_dotenv()
+
+URI = os.getenv("MED_GRAPH_DB_URL")
+AUTH = os.getenv("MED_GRAPH_AUTH")
 
 def seed_database():
     with GraphDatabase.driver(URI, auth=AUTH) as driver:
@@ -37,13 +41,11 @@ def seed_database():
 
         // --- KNOWLEDGE (The Logic) ---
         // We hardcode the medical interaction into the graph.
-        // Later, your AI agent will "read" this edge to find the danger.
         MERGE (m2)-[:INTERACTS_WITH {
             severity: "Major", 
             description: "Lisinopril may increase serum lithium levels, leading to toxicity."
         }]->(m3)
         """
-        
         try:
             with driver.session() as session:
                 session.run(query)

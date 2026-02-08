@@ -1,9 +1,12 @@
 import os
 from langchain_core.tools import Tool
 from neo4j import GraphDatabase
+from dotenv import load_dotenv
 
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "password123")
+load_dotenv()
+
+URI = os.getenv("MED_GRAPH_DB_URL")
+AUTH = os.getenv("MED_GRAPH_AUTH")
 
 @Tool
 def get_patient_records(patient_name : str):
